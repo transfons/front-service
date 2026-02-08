@@ -1,0 +1,35 @@
+server:
+  port: 8081
+
+services:
+  auth:
+    base-url: http://localhost:8080
+    validate-path: /auth/validate
+  client-profile:
+    base-url: http://localhost:8082
+  core-banking:
+    base-url: АДРЕС
+
+logging:
+  level:
+    com.vibank.frontservice: DEBUG
+    feign: DEBUG
+
+business-hub:
+  security:
+    protected-prefix: /api
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: rrrrrrrr
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    issuer: vibank-auth
+    secret: IYxi16PHJYEAev94vBzYI0CII8CSPwmoiWRJ3UVYcWg=

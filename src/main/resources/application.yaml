@@ -1,0 +1,30 @@
+server:
+  port: 8081
+
+services:
+  auth:
+    base-url: http://localhost:8080
+    validate-path: /auth/validate
+  client-profile:
+    base-url: АДРЕС
+  core-banking:
+    base-url: АДРЕС
+
+business-hub:
+  security:
+    protected-prefix: /api
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/auth
+    username: CHANGE
+    password: CHANGE
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+app:
+  jwt:
+    issuer: CHANGE
+    secret: CHANGE
